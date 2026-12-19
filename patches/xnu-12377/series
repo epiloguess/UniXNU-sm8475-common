@@ -1,0 +1,7 @@
+# sm8475 soc patches for the UniXNU macOS 27.3 line, in application order (after arch, before os).
+# platform-power: byte-identical to the arch layer's sheng-platform-power.patch under the name iceland's
+#   sm8850-common uses. The os series' zzz-boot-progress.patch was generated on its post-image (bsd_init.c
+#   blob 7febaca6); XNU_SHENG_PMGR=0 compiles it to nothing, so no SM8475 power driver is implied yet.
+# native-smp-secondary: SM8475 cores number in MPIDR Aff1 (cpu regs 0x0/0x100/.../0x700 in sm8475.dtsi).
+platform-power.patch
+native-smp-secondary.patch
