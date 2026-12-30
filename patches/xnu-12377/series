@@ -3,5 +3,9 @@
 #   sm8850-common uses. The os series' zzz-boot-progress.patch was generated on its post-image (bsd_init.c
 #   blob 7febaca6); XNU_SHENG_PMGR=0 compiles it to nothing, so no SM8475 power driver is implied yet.
 # native-smp-secondary: SM8475 cores number in MPIDR Aff1 (cpu regs 0x0/0x100/.../0x700 in sm8475.dtsi).
+# timers-avoid-trapped-physical-timer: under Qualcomm Gunyah, EL1 does not own the physical timer
+#   (CNTHCTL_EL2.EL1PCEN is clear); writing CNTP_CTL_EL0 traps as an undefined instruction. Keep the
+#   virtual timer only.
 platform-power.patch
 native-smp-secondary.patch
+timers-avoid-trapped-physical-timer.patch
